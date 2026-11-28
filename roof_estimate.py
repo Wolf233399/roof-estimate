@@ -9,7 +9,7 @@
 
 
 from estimate_logic import calculate_area, calculate_squares, calculate_total   # IMPORT - brings in the math functions
-from estimate_logic import calculate_area_with_waste, roof_price_per_square, siding_price_per_square   # IMPORT - brings in the Sprint 3 pricing functions
+from estimate_logic import calculate_area_with_waste, roof_price_per_square, siding_price_per_square, pick_price_per_square   # IMPORT - brings in the Sprint 3 pricing functions
 from estimate_logic import is_valid_name, is_valid_address, is_valid_phone, is_valid_measurement, is_valid_status, make_estimate, set_status    # IMPORT - brings in the checking and record functions
 from estimate_logic import is_valid_job_type, is_valid_roof_type, match_choice    # IMPORT - brings in the Sprint 3 checking functions
 from estimate_logic import STATUSES, JOB_TYPES, ROOF_TYPES    # IMPORT - brings in the word lists, so typed words can be matched to them in any capitals
@@ -118,6 +118,13 @@ def main(store):                                  # FUNCTION - runs the program;
                 insulation = True                 # VARIABLE - remembers that this siding has insulation
 
         price_per_square = siding_price_per_square(more_than_two_floors, insulation)   # VARIABLE = CALCULATION - the logic function looks up the siding charge for one square; the charge covers the material and the labor
+
+    typed_price = input("Your standard price is $" + str(price_per_square) + " per square. Type your own price per square, or press Enter to use the standard price: ")   # VARIABLE = input() FUNCTION - waits for typing; Enter alone keeps the standard price
+    price_per_square = pick_price_per_square(price_per_square, typed_price)   # VARIABLE = CALCULATION - the logic function picks his typed price, or keeps the standard price
+
+    if price_per_square == 0:                     # IF - the typed price was not a usable number
+        print("Error: The price per square must be a number bigger than 0.")   # print() FUNCTION - shows the error message
+        return                                    # RETURN - stops the program here; nothing is saved
 
     total = calculate_total(squares, price_per_square)   # VARIABLE = CALCULATION - the logic function times the squares by the charge per square
 
