@@ -52,6 +52,19 @@ def calculate_total(squares, price_per_square):    # FUNCTION - works out the to
     return total    # RETURN - hands the total price back to the caller
 
 
+def pick_price_per_square(standard_price, typed_text):    # FUNCTION - picks the charge for one square: his own typed price wins, and an empty answer keeps the standard price from his list
+    typed_text = typed_text.strip()    # VARIABLE = strip() FUNCTION - takes spaces off both ends of what was typed
+    if typed_text == "":    # IF - nothing was typed, so the standard price is used
+        return standard_price    # RETURN - hands back the standard price from his list
+    try:    # TRY - the typing might not be a number
+        own_price = float(typed_text)    # VARIABLE = float() FUNCTION - changes the typing into a decimal number
+    except ValueError:    # EXCEPT - runs only if the typing was not a number
+        return 0    # RETURN - 0 means the typed price is not usable, and the caller shows an error
+    if own_price <= 0:    # IF - a price of 0 or less is not a real price
+        return 0    # RETURN - 0 means the typed price is not usable
+    return round(own_price, 2)    # RETURN - hands back his own price, rounded to 2 decimal places
+
+
 def is_valid_name(customer_name):    # FUNCTION - checks the customer name
     if customer_name == "":    # IF - an empty name is not allowed
         return False    # RETURN - False means not valid

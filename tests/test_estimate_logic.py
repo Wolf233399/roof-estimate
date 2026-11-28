@@ -4,7 +4,7 @@
 
 
 from estimate_logic import calculate_area, calculate_squares, calculate_total   # IMPORT - brings in the math functions to test
-from estimate_logic import calculate_area_with_waste, roof_price_per_square, siding_price_per_square   # IMPORT - brings in the Sprint 3 pricing functions to test
+from estimate_logic import calculate_area_with_waste, roof_price_per_square, siding_price_per_square, pick_price_per_square   # IMPORT - brings in the Sprint 3 pricing functions to test
 from estimate_logic import is_valid_name, is_valid_address, is_valid_phone, is_valid_measurement, is_valid_status, make_estimate, set_status    # IMPORT - brings in the checking and record functions to test
 from estimate_logic import is_valid_job_type, is_valid_roof_type, match_choice   # IMPORT - brings in the Sprint 3 checking functions to test
 from estimate_logic import search_by_name, filter_by_status, sort_by_total, sort_by_name, delete_estimate, update_customer_info   # IMPORT - brings in the manage functions to test
@@ -64,6 +64,26 @@ def test_calculate_total():                       # FUNCTION - tests the total m
 
 def test_calculate_total_walk_on():               # FUNCTION - tests the total math on a walk-on job
     assert calculate_total(22, 800) == 17600      # assert - checks that 22 squares times 800 per square is 17600
+
+
+def test_pick_price_empty_keeps_standard():       # FUNCTION - tests that an empty answer keeps the standard price
+    assert pick_price_per_square(1500, "") == 1500   # assert - checks that typing nothing keeps 1500 per square
+
+
+def test_pick_price_own_price_wins():             # FUNCTION - tests that his own typed price is used
+    assert pick_price_per_square(1500, "1200") == 1200   # assert - checks that typing 1200 gives 1200 per square
+
+
+def test_pick_price_words_are_not_usable():       # FUNCTION - tests that words instead of a number come back 0, meaning not usable
+    assert pick_price_per_square(1500, "abc") == 0   # assert - checks that typing letters gives 0
+
+
+def test_pick_price_zero_is_not_usable():         # FUNCTION - tests that a price of 0 comes back 0, meaning not usable
+    assert pick_price_per_square(1500, "0") == 0   # assert - checks that typing 0 gives 0
+
+
+def test_pick_price_negative_is_not_usable():     # FUNCTION - tests that a negative price comes back 0, meaning not usable
+    assert pick_price_per_square(1500, "-5") == 0   # assert - checks that typing a negative number gives 0
 
 
 def test_good_job_type_is_valid():                # FUNCTION - tests the good job type rule
