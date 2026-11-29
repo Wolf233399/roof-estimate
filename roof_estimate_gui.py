@@ -2,8 +2,8 @@
 # A window for the Roof Estimate app: same engine (estimate_logic.py + estimate_store.py),
 # new face. The window only talks to the user; all the math and checking still happens
 # in estimate_logic.py, and all the file work still happens in estimate_store.py.
-# Look: dark slate window, copper buttons with a chunky raised 3D edge, big clear boxes,
-# following the design mockup approved on November 24, 2026.
+# Look: embossed slate and copper window; the typing boxes are carved into the surface
+# with a sunken edge, and the copper buttons are raised with a chunky 3D edge.
 
 
 import tkinter as tk    # IMPORT - brings in the window tools; tk is the short name used for every window part below
@@ -17,11 +17,15 @@ from estimate_logic import search_by_name, filter_by_status, sort_by_total, sort
 from estimate_store import EstimateStore          # IMPORT - brings in the store class
 
 
-SLATE = "#2f3542"          # VARIABLE - dark slate color, the window background (roofing slate)
-DARK_SLATE = "#22262f"     # VARIABLE - a darker slate, for the boxes inside the window
-COPPER = "#b87333"         # VARIABLE - copper color, for the buttons (copper gutters)
+SLATE = "#2f3542"         # VARIABLE - slate color, the window background; the same slate as the first window version
+DARK_SLATE = "#22262f"    # VARIABLE - darker slate, for the boxes inside the window
+COPPER = "#b87333"        # VARIABLE - copper color, for the buttons and the title; the same copper as the first window version
+BLACK = SLATE             # VARIABLE - the window background; the name BLACK stayed so the lines below did not all have to change
+CHARCOAL = DARK_SLATE     # VARIABLE - the boxes inside the window; the name CHARCOAL stayed for the same reason
+GOLD = COPPER             # VARIABLE - the button color; the name GOLD stayed for the same reason
+TITLE_COLOR = COPPER      # VARIABLE - the big title at the top is copper, like the buttons
 LIGHT_TEXT = "#f1f2f6"     # VARIABLE - near-white, for text on the dark background
-ENTRY_BG = "#f5f6fa"       # VARIABLE - near-white, for the typing boxes so the words are easy to read
+ENTRY_BG = "#1a1d24"       # VARIABLE - darker than the boxes around it, so the typing boxes look carved into the surface
 
 
 store = EstimateStore("estimates.json")    # VARIABLE = OBJECT - the store that looks after the saved estimates file
@@ -242,8 +246,8 @@ def job_type_changed(*args):    # FUNCTION - shows the boxes for the job type he
 priced_job = {}    # VARIABLE = DICTIONARY - holds the last priced job between the Calculate click and the Save click; empty means nothing is priced
 
 
-def make_button(parent, text, command):    # FUNCTION - builds one copper button in the app style, so every button looks the same chunky 3D way
-    button = tk.Button(parent, text=text, command=command, bg=COPPER, fg="white", activebackground="#9a5f27", activeforeground="white", font=("Arial", 11, "bold"), relief="raised", borderwidth=4, padx=8, pady=4)    # VARIABLE = Button WIDGET - copper face, white bold words, raised edge 4 wide: the 3D look
+def make_button(parent, text, command):    # FUNCTION - builds one raised button in the app style, so every button looks the same embossed 3D way
+    button = tk.Button(parent, text=text, command=command, bg=GOLD, fg="white", activebackground="#8f5a24", activeforeground="white", font=("Arial", 11, "bold"), relief="raised", borderwidth=4, padx=8, pady=4)    # VARIABLE = Button WIDGET - copper face, white bold words, raised edge 4 wide: the embossed 3D look
     return button    # RETURN - hands the button back so the caller can place it
 
 
@@ -254,27 +258,27 @@ def on_double_click(event):    # FUNCTION - runs when he double-clicks a line in
 window = tk.Tk()    # VARIABLE = Tk() OBJECT - the main window of the app
 window.title("Roof Estimate Manager")    # title() FUNCTION - puts the app name in the window bar
 window.geometry("1120x680")    # geometry() FUNCTION - sets the window size in pixels: wide enough for the form and the list side by side
-window.configure(bg=SLATE)    # configure() FUNCTION - paints the window the dark slate color
+window.configure(bg=BLACK)    # configure() FUNCTION - paints the window matte black
 
-header = tk.Label(window, text="ROOF ESTIMATE MANAGER", bg=SLATE, fg=COPPER, font=("Arial", 20, "bold"))    # VARIABLE = Label WIDGET - the big copper title at the top
+header = tk.Label(window, text="ROOF ESTIMATE MANAGER", bg=BLACK, fg=TITLE_COLOR, font=("Arial", 20, "bold"))    # VARIABLE = Label WIDGET - the big copper title at the top
 header.pack(pady=10)    # pack() FUNCTION - places the title at the top of the window
 
-body = tk.Frame(window, bg=SLATE)    # VARIABLE = Frame WIDGET - holds the form on the left and the list on the right
+body = tk.Frame(window, bg=BLACK)    # VARIABLE = Frame WIDGET - holds the form on the left and the list on the right
 body.pack(fill="both", expand=True, padx=10, pady=5)    # pack() FUNCTION - the body fills the rest of the window
 
-form_frame = tk.Frame(body, bg=DARK_SLATE, padx=12, pady=12, relief="groove", borderwidth=3)    # VARIABLE = Frame WIDGET - the New Estimate box on the left, with a grooved edge
+form_frame = tk.Frame(body, bg=CHARCOAL, padx=12, pady=12, relief="raised", borderwidth=3)    # VARIABLE = Frame WIDGET - the New Estimate box on the left, with a raised edge
 form_frame.pack(side="left", fill="y")    # pack() FUNCTION - places the form on the left side
 
-form_title = tk.Label(form_frame, text="New Estimate", bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 14, "bold"))    # VARIABLE = Label WIDGET - the form box title
+form_title = tk.Label(form_frame, text="New Estimate", bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 14, "bold"))    # VARIABLE = Label WIDGET - the form box title
 form_title.pack(anchor="w", pady=4)    # pack() FUNCTION - places the title at the top of the form, lined up left
 
 
 def form_row(label_text):    # FUNCTION - builds one labelled typing row in the form and hands back its entry box
-    row = tk.Frame(form_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - one row of the form
+    row = tk.Frame(form_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - one row of the form
     row.pack(fill="x", pady=2)    # pack() FUNCTION - the row stretches across the form
-    label = tk.Label(row, text=label_text, bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 11), width=18, anchor="w")    # VARIABLE = Label WIDGET - the words that say what the box is for
+    label = tk.Label(row, text=label_text, bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 11), width=18, anchor="w")    # VARIABLE = Label WIDGET - the words that say what the box is for
     label.pack(side="left")    # pack() FUNCTION - the label sits on the left of the row
-    entry = tk.Entry(row, bg=ENTRY_BG, font=("Arial", 11), width=24)    # VARIABLE = Entry WIDGET - the typing box
+    entry = tk.Entry(row, bg=ENTRY_BG, fg=LIGHT_TEXT, insertbackground=LIGHT_TEXT, font=("Arial", 11), width=24, relief="sunken", borderwidth=3)    # VARIABLE = Entry WIDGET - the typing box, with a sunken edge so it looks carved into the surface
     entry.pack(side="left")    # pack() FUNCTION - the typing box sits next to its label
     return entry    # RETURN - hands the entry box back so its words can be read later
 
@@ -286,89 +290,89 @@ length_entry = form_row("Roof length (feet)")    # VARIABLE = Entry WIDGET - the
 width_entry = form_row("Roof width (feet)")    # VARIABLE = Entry WIDGET - the width typing box
 price_entry = form_row("Price per square (optional)")    # VARIABLE = Entry WIDGET - his own price per square typing box; empty means the standard price from his list is used
 
-job_row = tk.Frame(form_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - the job type row
+job_row = tk.Frame(form_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - the job type row
 job_row.pack(fill="x", pady=2)    # pack() FUNCTION - places the row in the form
-job_label = tk.Label(job_row, text="Job type", bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 11), width=18, anchor="w")    # VARIABLE = Label WIDGET - says what the menu is for
+job_label = tk.Label(job_row, text="Job type", bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 11), width=18, anchor="w")    # VARIABLE = Label WIDGET - says what the menu is for
 job_label.pack(side="left")    # pack() FUNCTION - the label sits on the left of the row
 job_type_var = tk.StringVar(value="Roof")    # VARIABLE = StringVar OBJECT - holds the job type he picked; starts on Roof
 job_menu = tk.OptionMenu(job_row, job_type_var, "Roof", "Siding")    # VARIABLE = OptionMenu WIDGET - the drop-down with the two job types
-job_menu.configure(font=("Arial", 11), bg=ENTRY_BG)    # configure() FUNCTION - styles the menu like the typing boxes
+job_menu.configure(font=("Arial", 11), bg=ENTRY_BG, fg=LIGHT_TEXT, activebackground=ENTRY_BG, activeforeground=LIGHT_TEXT)    # configure() FUNCTION - styles the menu like the typing boxes
 job_menu.pack(side="left")    # pack() FUNCTION - the menu sits next to its label
 job_type_var.trace_add("write", job_type_changed)    # trace_add() FUNCTION - tells the window to run job_type_changed by itself whenever the pick changes
 
-roof_frame = tk.Frame(form_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - the boxes only a roofing job needs; job_type_changed shows or hides this whole frame at once
+roof_frame = tk.Frame(form_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - the boxes only a roofing job needs; job_type_changed shows or hides this whole frame at once
 roof_frame.pack(fill="x", pady=2)    # pack() FUNCTION - places the roof boxes in the form
-roof_type_row = tk.Frame(roof_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - the roof type row, inside the roof boxes so it hides and shows together with them
+roof_type_row = tk.Frame(roof_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - the roof type row, inside the roof boxes so it hides and shows together with them
 roof_type_row.pack(fill="x", pady=2)    # pack() FUNCTION - places the row in the form
-roof_type_label = tk.Label(roof_type_row, text="Roof type", bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 11), width=18, anchor="w")    # VARIABLE = Label WIDGET - says what the menu is for
+roof_type_label = tk.Label(roof_type_row, text="Roof type", bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 11), width=18, anchor="w")    # VARIABLE = Label WIDGET - says what the menu is for
 roof_type_label.pack(side="left")    # pack() FUNCTION - the label sits on the left
 roof_type_var = tk.StringVar(value="Walk-on")    # VARIABLE = StringVar OBJECT - holds the roof type he picked; starts on Walk-on
 roof_type_menu = tk.OptionMenu(roof_type_row, roof_type_var, "Walk-on", "Slider", "Steep")    # VARIABLE = OptionMenu WIDGET - the drop-down with the three roof types
-roof_type_menu.configure(font=("Arial", 11), bg=ENTRY_BG)    # configure() FUNCTION - styles the menu like the typing boxes
+roof_type_menu.configure(font=("Arial", 11), bg=ENTRY_BG, fg=LIGHT_TEXT, activebackground=ENTRY_BG, activeforeground=LIGHT_TEXT)    # configure() FUNCTION - styles the menu like the typing boxes
 roof_type_menu.pack(side="left")    # pack() FUNCTION - the menu sits next to its label
 plywood_var = tk.BooleanVar(value=False)    # VARIABLE = BooleanVar OBJECT - holds the plywood tick; starts unticked
-plywood_check = tk.Checkbutton(roof_type_row, text="Plywood (steep)", variable=plywood_var, bg=DARK_SLATE, fg=LIGHT_TEXT, selectcolor=DARK_SLATE, activebackground=DARK_SLATE, activeforeground=LIGHT_TEXT, font=("Arial", 11))    # VARIABLE = Checkbutton WIDGET - the plywood tick box, only used when the roof type is Steep
+plywood_check = tk.Checkbutton(roof_type_row, text="Plywood (steep)", variable=plywood_var, bg=CHARCOAL, fg=LIGHT_TEXT, selectcolor=CHARCOAL, activebackground=CHARCOAL, activeforeground=LIGHT_TEXT, font=("Arial", 11))    # VARIABLE = Checkbutton WIDGET - the plywood tick box, only used when the roof type is Steep
 plywood_check.pack(side="left", padx=6)    # pack() FUNCTION - the tick box sits next to the roof type menu
 
-siding_frame = tk.Frame(form_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - the boxes only a siding job needs
+siding_frame = tk.Frame(form_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - the boxes only a siding job needs
 siding_frame.pack(fill="x", pady=2)    # pack() FUNCTION - places the siding boxes in the form; job_type_changed hides them until Siding is picked
 floors_var = tk.BooleanVar(value=False)    # VARIABLE = BooleanVar OBJECT - holds the tall house tick; starts unticked
-floors_check = tk.Checkbutton(siding_frame, text="House more than 2 floors high", variable=floors_var, bg=DARK_SLATE, fg=LIGHT_TEXT, selectcolor=DARK_SLATE, activebackground=DARK_SLATE, activeforeground=LIGHT_TEXT, font=("Arial", 11))    # VARIABLE = Checkbutton WIDGET - the tall house tick box; a ticked box means the $1500 per square rate, which already includes the difficult things
+floors_check = tk.Checkbutton(siding_frame, text="House more than 2 floors high", variable=floors_var, bg=CHARCOAL, fg=LIGHT_TEXT, selectcolor=CHARCOAL, activebackground=CHARCOAL, activeforeground=LIGHT_TEXT, font=("Arial", 11))    # VARIABLE = Checkbutton WIDGET - the tall house tick box; a ticked box means the $1500 per square rate, which already includes the difficult things
 floors_check.pack(anchor="w")    # pack() FUNCTION - places the tick box in the siding boxes
 insulation_var = tk.BooleanVar(value=False)    # VARIABLE = BooleanVar OBJECT - holds the insulation tick; starts unticked
-insulation_check = tk.Checkbutton(siding_frame, text="Siding with insulation", variable=insulation_var, bg=DARK_SLATE, fg=LIGHT_TEXT, selectcolor=DARK_SLATE, activebackground=DARK_SLATE, activeforeground=LIGHT_TEXT, font=("Arial", 11))    # VARIABLE = Checkbutton WIDGET - the insulation tick box; only asked when the house is not tall
+insulation_check = tk.Checkbutton(siding_frame, text="Siding with insulation", variable=insulation_var, bg=CHARCOAL, fg=LIGHT_TEXT, selectcolor=CHARCOAL, activebackground=CHARCOAL, activeforeground=LIGHT_TEXT, font=("Arial", 11))    # VARIABLE = Checkbutton WIDGET - the insulation tick box; only asked when the house is not tall
 insulation_check.pack(anchor="w")    # pack() FUNCTION - places the tick box under the tall house one
 
-button_row = tk.Frame(form_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - holds the Calculate and Save buttons
+button_row = tk.Frame(form_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - holds the Calculate and Save buttons
 button_row.pack(fill="x", pady=8)    # pack() FUNCTION - places the button row under the form boxes
 calculate_button = make_button(button_row, "Calculate Price", price_it)    # VARIABLE = Button WIDGET - works out the price and shows the breakdown
 calculate_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits on the left of the row
 save_button = make_button(button_row, "Save Estimate", save_it)    # VARIABLE = Button WIDGET - saves the priced job as a new estimate
 save_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to Calculate
 
-result_title = tk.Label(form_frame, text="Price breakdown", bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 12, "bold"))    # VARIABLE = Label WIDGET - the result box title
+result_title = tk.Label(form_frame, text="Price breakdown", bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 12, "bold"))    # VARIABLE = Label WIDGET - the result box title
 result_title.pack(anchor="w", pady=2)    # pack() FUNCTION - places the title over the result box
-result_box = tk.Text(form_frame, height=8, width=42, bg=ENTRY_BG, font=("Arial", 11))    # VARIABLE = Text WIDGET - shows the area, squares, and price lines after Calculate
+result_box = tk.Text(form_frame, height=8, width=42, bg=ENTRY_BG, fg=LIGHT_TEXT, insertbackground=LIGHT_TEXT, font=("Arial", 11), relief="sunken", borderwidth=3)    # VARIABLE = Text WIDGET - shows the area, squares, and price lines after Calculate; carved in with a sunken edge
 result_box.pack(fill="x")    # pack() FUNCTION - the result box stretches across the form
 
-list_frame = tk.Frame(body, bg=DARK_SLATE, padx=12, pady=12, relief="groove", borderwidth=3)    # VARIABLE = Frame WIDGET - the Saved Estimates box on the right, with a grooved edge
+list_frame = tk.Frame(body, bg=CHARCOAL, padx=12, pady=12, relief="raised", borderwidth=3)    # VARIABLE = Frame WIDGET - the Saved Estimates box on the right, with a raised edge
 list_frame.pack(side="left", fill="both", expand=True, padx=10)    # pack() FUNCTION - the list box takes the rest of the window width
 
-list_title = tk.Label(list_frame, text="Saved Estimates", bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 14, "bold"))    # VARIABLE = Label WIDGET - the list box title
+list_title = tk.Label(list_frame, text="Saved Estimates", bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 14, "bold"))    # VARIABLE = Label WIDGET - the list box title
 list_title.pack(anchor="w", pady=4)    # pack() FUNCTION - places the title at the top of the list box
 
-list_box = tk.Listbox(list_frame, bg=ENTRY_BG, font=("Arial", 11), height=12, selectbackground=COPPER, selectforeground="white")    # VARIABLE = Listbox WIDGET - the clickable list of saved estimates; the picked line turns copper
+list_box = tk.Listbox(list_frame, bg=ENTRY_BG, fg=LIGHT_TEXT, font=("Arial", 11), height=12, relief="sunken", borderwidth=3, selectbackground="#b87333", selectforeground="white")    # VARIABLE = Listbox WIDGET - the clickable list of saved estimates, carved in with a sunken edge; the picked line turns copper
 list_box.pack(fill="x")    # pack() FUNCTION - the list stretches across its box
 list_box.bind("<Double-Button-1>", on_double_click)    # bind() FUNCTION - a double-click on a line shows its details
 
-search_row = tk.Frame(list_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - holds the search box and its buttons
+search_row = tk.Frame(list_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - holds the search box and its buttons
 search_row.pack(fill="x", pady=6)    # pack() FUNCTION - places the search row under the list
-search_entry = tk.Entry(search_row, bg=ENTRY_BG, font=("Arial", 11), width=20)    # VARIABLE = Entry WIDGET - the search typing box; part of a customer name goes here
+search_entry = tk.Entry(search_row, bg=ENTRY_BG, fg=LIGHT_TEXT, insertbackground=LIGHT_TEXT, font=("Arial", 11), width=20, relief="sunken", borderwidth=3)    # VARIABLE = Entry WIDGET - the search typing box, carved in with a sunken edge; part of a customer name goes here
 search_entry.pack(side="left")    # pack() FUNCTION - the box sits on the left of the row
 search_button = make_button(search_row, "Search", search_it)    # VARIABLE = Button WIDGET - shows only the estimates whose name matches the search box
 search_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to the search box
 show_all_button = make_button(search_row, "Show All", show_all_it)    # VARIABLE = Button WIDGET - brings back the full saved list
 show_all_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to Search
 
-sort_row = tk.Frame(list_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - holds the sort buttons
+sort_row = tk.Frame(list_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - holds the sort buttons
 sort_row.pack(fill="x", pady=2)    # pack() FUNCTION - places the sort row under the search row
 sort_total_button = make_button(sort_row, "Sort by Total", sort_total_it)    # VARIABLE = Button WIDGET - shows the list from the smallest total to the biggest
 sort_total_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits on the left of the row
 sort_name_button = make_button(sort_row, "Sort by Name", sort_name_it)    # VARIABLE = Button WIDGET - shows the list A to Z by customer name
 sort_name_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to Sort by Total
 
-status_row = tk.Frame(list_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - holds the stage menu and its two buttons
+status_row = tk.Frame(list_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - holds the stage menu and its two buttons
 status_row.pack(fill="x", pady=2)    # pack() FUNCTION - places the status row under the sort row
 status_var = tk.StringVar(value="Draft")    # VARIABLE = StringVar OBJECT - holds the stage he picked; starts on Draft
 status_menu = tk.OptionMenu(status_row, status_var, *STATUSES)    # VARIABLE = OptionMenu WIDGET - the drop-down with the four stages from the logic file, so the words always match
-status_menu.configure(font=("Arial", 11), bg=ENTRY_BG)    # configure() FUNCTION - styles the menu like the typing boxes
+status_menu.configure(font=("Arial", 11), bg=ENTRY_BG, fg=LIGHT_TEXT, activebackground=ENTRY_BG, activeforeground=LIGHT_TEXT)    # configure() FUNCTION - styles the menu like the typing boxes
 status_menu.pack(side="left")    # pack() FUNCTION - the menu sits on the left of the row
 status_button = make_button(status_row, "Change Status", status_it)    # VARIABLE = Button WIDGET - moves the clicked estimate to the picked stage
 status_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to the menu
 filter_button = make_button(status_row, "Filter by Status", filter_it)    # VARIABLE = Button WIDGET - shows only the estimates in the picked stage
 filter_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to Change Status
 
-action_row = tk.Frame(list_frame, bg=DARK_SLATE)    # VARIABLE = Frame WIDGET - holds the view, edit, and delete buttons
+action_row = tk.Frame(list_frame, bg=CHARCOAL)    # VARIABLE = Frame WIDGET - holds the view, edit, and delete buttons
 action_row.pack(fill="x", pady=6)    # pack() FUNCTION - places the action row under the status row
 view_button = make_button(action_row, "View Details", view_it)    # VARIABLE = Button WIDGET - shows the clicked estimate in the details box
 view_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits on the left of the row
@@ -377,9 +381,9 @@ edit_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits nex
 delete_button = make_button(action_row, "Delete", delete_it)    # VARIABLE = Button WIDGET - deletes the clicked estimate after a yes/no pop-up
 delete_button.pack(side="left", padx=4)    # pack() FUNCTION - the button sits next to Edit
 
-details_title = tk.Label(list_frame, text="Estimate details", bg=DARK_SLATE, fg=LIGHT_TEXT, font=("Arial", 12, "bold"))    # VARIABLE = Label WIDGET - the details box title
+details_title = tk.Label(list_frame, text="Estimate details", bg=CHARCOAL, fg=LIGHT_TEXT, font=("Arial", 12, "bold"))    # VARIABLE = Label WIDGET - the details box title
 details_title.pack(anchor="w", pady=2)    # pack() FUNCTION - places the title over the details box
-details_box = tk.Text(list_frame, height=13, bg=ENTRY_BG, font=("Arial", 11))    # VARIABLE = Text WIDGET - shows every saved part of the clicked estimate
+details_box = tk.Text(list_frame, height=13, bg=ENTRY_BG, fg=LIGHT_TEXT, insertbackground=LIGHT_TEXT, font=("Arial", 11), relief="sunken", borderwidth=3)    # VARIABLE = Text WIDGET - shows every saved part of the clicked estimate; carved in with a sunken edge
 details_box.pack(fill="both", expand=True)    # pack() FUNCTION - the details box fills the rest of the list frame
 
 job_type_changed()    # FUNCTION CALL - shows the roof boxes and hides the siding boxes, matching the starting pick of Roof
